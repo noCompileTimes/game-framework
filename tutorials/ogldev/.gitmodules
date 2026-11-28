@@ -1,3 +1,0 @@
-[submodule "Common/3rdparty/meshoptimizer"]
-	path = Common/3rdparty/meshoptimizer
-	url = https://github.com/zeux/meshoptimizer.git

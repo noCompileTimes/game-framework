@@ -47,11 +47,9 @@ static void MouseButtonCallback(GLFWwindow* window, int Button, int Action, int 
 
 static int g_seed = 0;
 
-
 class TerrainDemo5
 {
 public:
-
     TerrainDemo5()
     {
     }
@@ -60,7 +58,6 @@ public:
     {
         SAFE_DELETE(m_pGameCamera);
     }
-
 
     void Init()
     {
@@ -75,7 +72,6 @@ public:
         InitGUI();
     }
 
-
     void Run()
     {
         while (!glfwWindowShouldClose(window)) {
@@ -86,7 +82,7 @@ public:
                 ImGui_ImplOpenGL3_NewFrame();
                 ImGui_ImplGlfw_NewFrame();
                 ImGui::NewFrame();
-                                 
+
                 ImGui::Begin("Terrain Demo 5");                          // Create a window called "Hello, world!" and append into it.
 
                 ImGui::SliderFloat("Max height", &this->m_maxHeight, 0.0f, 1000.0f);
@@ -122,12 +118,11 @@ public:
                 ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
             }
 
-            RenderScene();            
+            RenderScene();
 
             glfwSwapBuffers(window);
         }
     }
-
 
     void RenderScene()
     {
@@ -138,17 +133,6 @@ public:
         static float foo = 0.0f;
         foo += 0.002f;
 
-      /*  float S = (float)m_terrainSize;
-        float R = 2.5f * S;
-
-        Vector3f Pos(S + cosf(foo) * R, m_maxHeight + 250.0f, S + sinf(foo) * R);
-        m_pGameCamera->SetPosition(Pos);
-
-        Vector3f Center(S, Pos.y * 0.50f, S);
-        Vector3f Target = Center - Pos;
-        m_pGameCamera->SetTarget(Target);
-        m_pGameCamera->SetUp(0.0f, 1.0f, 0.0f);*/
-
         float y = std::min(-0.4f, cosf(foo));
         Vector3f LightDir(sinf(foo * 5.0f), y, cosf(foo * 5.0f));
 
@@ -156,7 +140,6 @@ public:
 
         m_terrain.Render(*m_pGameCamera);
     }
-
 
     void PassiveMouseCB(int x, int y)
     {
@@ -204,14 +187,11 @@ public:
         m_pGameCamera->OnKeyboard(key);
     }
 
-
     void MouseCB(int button, int action, int x, int y)
     {
     }
 
-
 private:
-
     void CreateWindow_()
     {
         int major_ver = 0;
@@ -222,14 +202,12 @@ private:
         glfwSetCursorPos(window, WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
     }
 
-
     void InitCallbacks()
     {
         glfwSetKeyCallback(window, KeyCallback);
         glfwSetCursorPosCallback(window, CursorPosCallback);
         glfwSetMouseButtonCallback(window, MouseButtonCallback);
     }
-
 
     void InitCamera()
     {
@@ -244,7 +222,6 @@ private:
 
         m_pGameCamera = new BasicCamera(persProjInfo, Pos, Target, Up);
     }
-    
 
     void InitTerrain()
     {
@@ -265,7 +242,6 @@ private:
         m_terrain.SetLightDir(LightDir);
     }
 
-
     void InitGUI()
     {
         IMGUI_CHECKVERSION();
@@ -281,7 +257,6 @@ private:
         const char* glsl_version = "#version 130";
         ImGui_ImplOpenGL3_Init(glsl_version);
     }
-
 
     GLFWwindow* window = NULL;
     BasicCamera* m_pGameCamera = NULL;
@@ -319,11 +294,10 @@ static void MouseButtonCallback(GLFWwindow* window, int Button, int Action, int 
     app->MouseCB(Button, Action, (int)x, (int)y);
 }
 
-
 int main(int argc, char** argv)
 {
 #ifdef _WIN64
-    g_seed = GetCurrentProcessId();    
+    g_seed = GetCurrentProcessId();
 #else
     g_seed = getpid();
 #endif

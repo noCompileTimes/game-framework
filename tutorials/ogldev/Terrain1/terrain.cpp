@@ -8,8 +8,6 @@
 
 #include "terrain.h"
 
-//#define DEBUG_PRINT
-
 void BaseTerrain::InitTerrain(float WorldScale)
 {
     if (!m_terrainTech.Init()) {
@@ -20,14 +18,12 @@ void BaseTerrain::InitTerrain(float WorldScale)
     m_worldScale = WorldScale;
 }
 
-
 void BaseTerrain::LoadFromFile(const char* pFilename)
 {
     LoadHeightMapFile(pFilename);
 
     m_triangleList.CreateTriangleList(m_terrainSize, m_terrainSize, this);
 }
-
 
 void BaseTerrain::LoadHeightMapFile(const char* pFilename)
 {
@@ -51,7 +47,6 @@ void BaseTerrain::LoadHeightMapFile(const char* pFilename)
     m_heightMap.InitArray2D(m_terrainSize, m_terrainSize, (float*)p);
 }
 
-
 void BaseTerrain::Render(const BasicCamera& Camera)
 {
     Matrix4f VP = Camera.GetViewProjMatrix();
@@ -61,5 +56,3 @@ void BaseTerrain::Render(const BasicCamera& Camera)
 
     m_triangleList.Render();
 }
-
-

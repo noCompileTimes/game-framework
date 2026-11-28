@@ -34,6 +34,7 @@ bool restart_gl_log() {
     fprintf( stderr, "ERROR: could not open GL_LOG_FILE log file %s for writing\n", GL_LOG_FILE );
     return false;
   }
+
   now  = time( NULL );
   date = ctime( &now );
   fprintf( file, "GL_LOG_FILE log. local time %s", date );
