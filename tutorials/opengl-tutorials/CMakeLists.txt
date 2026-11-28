@@ -48,17 +48,6 @@ add_definitions(
 
 link_libraries(gdi32 opengl32 user32 shell32 glm)
 
-# Tutorial 1
-add_executable(tutorial01_first_window 
-	tutorial01_first_window/tutorial01.cpp
-)
-target_link_libraries(tutorial01_first_window
-	${ALL_LIBS}
-)
-# Xcode and Visual working directories
-set_target_properties(tutorial01_first_window PROPERTIES XCODE_ATTRIBUTE_CONFIGURATION_BUILD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tutorial01_first_window/")
-#create_target_launcher(tutorial01_first_window WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/tutorial01_first_window/")
-
 # Tutorial 2
 add_executable(tutorial02_red_triangle 
 	tutorial02_red_triangle/tutorial02.cpp
@@ -641,10 +630,6 @@ SOURCE_GROUP(common REGULAR_EXPRESSION ".*/common/.*" )
 SOURCE_GROUP(shaders REGULAR_EXPRESSION ".*/.*shader$" )
 
 if (NOT ${CMAKE_GENERATOR} MATCHES "Xcode" )
-add_custom_command(
-   TARGET tutorial01_first_window POST_BUILD
-   COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:tutorial01_first_window>" "${CMAKE_CURRENT_SOURCE_DIR}/tutorial01_first_window/"
-)
 add_custom_command(
    TARGET tutorial02_red_triangle POST_BUILD
    COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:tutorial02_red_triangle>" "${CMAKE_CURRENT_SOURCE_DIR}/tutorial02_red_triangle/"
